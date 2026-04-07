@@ -12,7 +12,7 @@ import org.springframework.stereotype.Repository;
 import com.example.schoolmanager.model.Score;
 
 @Repository
-public interface ScoreRepository extends JpaRepository<Score, UUID> {
+public interface ScoreRepository extends JpaRepository<Score, String> {
     
     // Lấy điểm cho một sinh viên trong một khoá học
     @Query("SELECT s FROM Score s WHERE s.student.id = :studentId AND s.course.id = :courseId AND s.deletedAt IS NULL")
