@@ -26,7 +26,6 @@
 </table>
 
 <h4>Thêm sinh viên</h4>
-<input id="id" class="form-control mb-2" placeholder="ID">
 <input id="name" class="form-control mb-2" placeholder="Tên">
 <input id="email" class="form-control mb-2" placeholder="Email">
 
@@ -48,7 +47,7 @@ function loadStudents() {
                     <td>${s.email}</td>
                     <td>
                         <button class="btn btn-danger btn-sm"
-                            onclick="deleteStudent(${s.id})">Xóa</button>
+                            onclick="deleteStudent('${s.id}')">Xóa</button>
                     </td>
                 </tr>`;
             });
@@ -58,7 +57,6 @@ function loadStudents() {
 
 function addStudent() {
     const student = {
-        id: document.getElementById("id").value,
         name: document.getElementById("name").value,
         email: document.getElementById("email").value
     };
@@ -77,7 +75,11 @@ function deleteStudent(id) {
 
 function searchStudent() {
     const name = document.getElementById("search").value;
-    fetch(`${API}/search?name=${name}`)
+    if (!name) {
+        loadStudents();
+        return;
+    }
+    fetch(`${API}/search?name=${encodeURIComponent(name)}`)
         .then(res => res.json())
         .then(data => {
             let html = "";

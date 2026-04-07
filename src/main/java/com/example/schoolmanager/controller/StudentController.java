@@ -39,6 +39,12 @@ public class StudentController {
         return service.getById(id);
     }
 
+    // SEARCH BY NAME
+    @GetMapping("/search")
+    public List<Student> search(@RequestParam String name) {
+        return service.searchByName(name);
+    }
+
     // CREATE
     @PostMapping
     public Student create(@RequestBody Student student) {

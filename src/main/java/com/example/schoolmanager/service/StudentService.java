@@ -1,10 +1,11 @@
 package com.example.schoolmanager.service;
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.stereotype.Service;
+
 import com.example.schoolmanager.model.Student;
-import com.example.schoolmanager.respository.StudentRepository;
-import java.util.UUID;
+import com.example.schoolmanager.repository.StudentRepository;
 
 @Service
 public class StudentService {
@@ -21,6 +22,10 @@ public class StudentService {
 
     public Student getById(UUID id) {
         return repo.findById(id).orElse(null);
+    }
+
+    public List<Student> searchByName(String name) {
+        return repo.findByNameContainingIgnoreCase(name);
     }
 
     public Student create(Student student) {
